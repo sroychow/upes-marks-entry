@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="upes-marks" content="1.3.0">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Marks Entry for UPES</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<script src="workbook.js" defer></script>
+<script src="ui.js" defer></script>
+</head>
+<body>
+<header><div class="wrap mast"><img src="icon.svg" alt="" width="40" height="40"><b>Marks Entry <span>for UPES</span></b><span id="connection" class="chip">Workbook only</span>
+<button id="home" title="Choose another assessment (Alt+Home)">Home</button><button id="help">Setup &amp; help</button>
+</div></header>
+<main class="wrap">
+<nav aria-label="Progress"><span id="nav0" class="active"><i>1</i>Workbook</span><span id="nav1"><i>2</i>Attendance</span><span id="nav2"><i>3</i>Portal review</span></nav>
+<div id="note" hidden role="status" aria-live="polite"></div>
+<section id="welcome">
+<div class="card intro">
+<div class="eyebrow">Assessment workspace</div>
+<h1>Start with your marks workbook</h1>
+<p>Choose the Excel file containing SAP ID, Name and Total. You can review one assessment at a time.</p>
+<div id="drop">
+<svg viewBox="0 0 64 64" width="68" height="68" aria-hidden="true"><rect x="14" y="6" width="41" height="51" rx="6" fill="white" stroke="#0a796e" stroke-width="2"/><path d="M24 17h20M24 26h20M24 35h20M24 44h20M34 17v27" stroke="#70bbad" stroke-width="2"/><rect x="4" y="22" width="23" height="25" rx="4" fill="#0a796e"/><path d="M11 29l9 11m0-11l-9 11" stroke="white" stroke-width="2.6" stroke-linecap="round"/></svg>
+<strong>Drop an .xlsx file here</strong>
+<small>Up to 25 MB</small>
+<button class="primary" id="choose">Choose workbook</button></div>
+<div class="row"><span class="muted">No workbook handy?</span><button id="practice">Try a practice class</button></div>
+</div>
+<aside class="card">
+<div class="eyebrow">Portal connection</div>
+<h2 id="setupTitle">Connect your browser</h2>
+<p id="setupText">Review Excel files here immediately. Add the connector once per browser to work with a signed-in UPES tab.</p>
+<button id="setup" class="soft">Set up connector</button>
+<button id="startLogin" class="primary" hidden>Open UPES</button>
+<hr>
+<h3>Before you fill</h3>
+<ol><li>Sign in to OnePortal yourself.</li><li>Open <b>Examination → Marks entry</b> and select the course and section.</li><li>Choose the assessment here. Check the preview and try one row first.</li></ol>
+</aside>
+</section>
+<input id="file" type="file" accept=".xlsx" hidden>
+<section id="work" hidden>
+<div class="line"><div><div class="eyebrow" id="mode">Excel workbook</div><h1 id="title">Choose an assessment</h1><p id="filename"></p></div><button id="replace">Open workbook</button></div>
+<div class="card panel">
+<div class="line inputs"><div id="assess" role="group" aria-label="Assessment"></div><label>Maximum marks <input type="text" id="max" inputmode="decimal" maxlength="12" value="100"></label></div>
+<div class="tip" id="hint"></div>
+<div class="line" id="statsline"><strong id="stats"></strong><div class="row" id="filterWrap"><input id="search" placeholder="Search name or SAP ID" aria-label="Search students" type="search"><select id="filter" aria-label="Filter students"></select></div></div>
+<div class="scroll"><table><thead id="thead"></thead><tbody id="body"></tbody></table></div>
+<div class="line actions"><div class="row"><button id="back">← Back</button><button id="csv">Save review</button></div>
+<div class="row"><button id="layout">Layout report</button><button id="open">Open UPES</button><button id="review" class="primary">Review attendance →</button><button id="scan" class="primary">Scan portal →</button><button id="trial">Fill first row</button><button id="fill" class="primary">Fill ready rows</button></div></div>
+</div>
+</section>
+<div id="progress" hidden><progress id="meter"></progress><strong id="count"></strong><button id="stop">Stop after this row</button></div>
+<footer><span>Files are processed in this browser. Only confirmed entries go to UPES.</span><span>Independent tool · v1.3.0</span></footer>
+</main>
+<dialog id="guide"><div class="line"><h2>Using Marks Entry</h2><button id="close">Close</button></div>
+<div id="guideInstall">
+<h3>Connect a GitHub Pages tab</h3>
+<ol><li>Download and extract <a download href="UPES-Connector.zip">UPES-Connector.zip</a> to a folder you’ll keep.</li>
+<li>In desktop Chrome open <code>chrome://extensions</code>. In Edge open <code>edge://extensions</code>. Turn on Developer mode, choose <b>Load unpacked</b> and select the extracted folder containing <code>manifest.json</code>.</li>
+<li>Return to your trusted GitHub Pages tab. Click <b>Marks Entry for UPES</b> in the browser’s extensions menu. Confirm the displayed site address to connect this tab. Reloading disconnects it.</li></ol>
+<p>On any other page, clicking the extension opens its own copy of this app. That copy also works without GitHub Pages. Use only an institution-approved browser and a site you trust with student data.</p>
+</div>
+<h3>Working with UPES</h3><p>Open UPES, sign in and choose the course. Leave one roster open. Save your draft before changing assessments. A selection here changes the open UPES dropdown. Scan portal retries the selection after login. If it cannot identify a unique control, choose the assessment manually and scan again.</p>
+<p>Keep both windows visible side by side if possible. Hidden tabs can take longer. The app waits at least 0.5 seconds after it sees a newly set Present flag and checks the field again. It never clicks Save or Send for Approval.</p>
+<h3>Workbook rules</h3><p>Mid-Sem, End-Sem and IA tabs are grouped automatically. The tool uses the Total column without scaling. Blank question rows with formula zeros need review. Explicit absences get no mark. Existing marks, name conflicts, duplicate IDs and protected rows are skipped. Correct blocked rows in the workbook, recalculate and reopen it.</p>
+<p>Check the course and section before filling. A single-row test is a real edit. The filter only changes what is displayed. Review your draft in UPES after each batch. If an error occurs, inspect the last student, then rescan.</p>
+<p>Only export private CSVs to approved storage. Close the app tab to discard the review and sign out in the UPES tab separately.</p>
+</dialog>
+<dialog id="report"><div class="line"><h2>Layout report</h2><button id="closeReport">Close</button></div><p>Structural information only. Student details and field values are excluded.</p><textarea readonly rows="16" id="layoutText"></textarea><button id="copy">Copy report</button></dialog>
+</body></html>

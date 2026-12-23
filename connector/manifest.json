@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Marks Entry for UPES",
+  "version": "1.3.0",
+  "minimum_chrome_version": "106",
+  "description": "Connect a trusted Marks Entry GitHub Pages tab to a UPES draft roster, or open the standalone tool.",
+  "action": {"default_title": "Connect Marks Entry or open the local tool"},
+  "permissions": ["activeTab", "scripting"],
+  "host_permissions": ["https://*.upes.ac.in/*"],
+  "background": {"service_worker": "worker.js"}
+}
